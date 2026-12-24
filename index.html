@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mukesh Rahi Constructions</title>
+<meta name="claude:search" content="A website with overview, services, facilities, room designer, location and contact sections for a building and interiors contractor. Visitors browse services such as construction, false ceiling, furniture, electrical fitting, renovation and sanitaryware, pick the ones they need, and prepare a WhatsApp enquiry.">
+<style>
+/* Layout: header, plain hero, service cards with select buttons, enquiry form */
+:root{--bg:#f3f5f6;--card:#fff;--fg:#17232d;--muted:#54636f;--line:#d5dde2;--accent:#0f5f8c;--on:#fff;--mark:#f2b705}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--card:#18222a;--fg:#e8eef2;--muted:#9fb0bc;--line:#2c3a45;--accent:#6fbce8;--on:#0b1318;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--card:#18222a;--fg:#e8eef2;--muted:#9fb0bc;--line:#2c3a45;--accent:#6fbce8;--on:#0b1318;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:960px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;border-bottom:4px solid var(--mark);padding-bottom:12px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:32px 0 12px;text-wrap:balance}
+h2{margin:40px 0 4px}h3{margin:0 0 6px;font-size:1.1rem}p{margin:0 0 12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column}
+.card p{flex:1}
+.card svg,.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:12px}
+button,.btn{font:inherit;font-weight:600;border:2px solid var(--accent);border-radius:6px;padding:10px 16px;background:transparent;color:var(--accent);cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button[aria-pressed="true"],.solid{background:var(--accent);color:var(--on)}
+form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600}
+input,textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%}
+pre{white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:6px;font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips button{padding:6px 14px;border-radius:99px}
+.chips b{align-self:center;min-width:5.5em}
+details{margin-bottom:12px}summary{cursor:pointer;font-weight:600;padding:4px 0}
+details label{display:flex;gap:8px;align-items:center;font-weight:400}details input{width:auto}
+.room{display:block;width:100%;max-height:420px;border-radius:6px;background:#1b2630}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:4px solid var(--mark);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:12px;justify-content:center;align-items:center;font-weight:600}
+.wrap{padding-bottom:96px!important}
+#blades{transform-box:view-box;transform-origin:0px 0px;animation:spin 1s linear infinite;animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lamp{transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:var(--fg);text-decoration:none;padding:4px 10px;border-radius:6px;font-weight:600}nav a[aria-current]{background:var(--accent);color:var(--on)}
+figure{margin:24px 0}figure img{width:100%;border-radius:6px;display:block}figcaption{color:var(--muted);font-size:.85rem}
+section{min-height:50vh}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* green property-landing theme */
+:root{--bg:#f5f7f3;--fg:#14261f;--muted:#4f625a;--line:#d6e0d8;--accent:#0b4d36;--on:#fff;--mark:#c8a24a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1713;--card:#15231d;--fg:#e7efea;--muted:#9fb4aa;--line:#2a3d34;--accent:#7fc9a6;--on:#08130e}}
+:root[data-theme="dark"]{--bg:#0d1713;--card:#15231d;--fg:#e7efea;--muted:#9fb4aa;--line:#2a3d34;--accent:#7fc9a6;--on:#08130e}
+header{position:sticky;top:0;z-index:4;background:var(--card);align-items:center;padding:10px 16px;margin:0;border-bottom:3px solid var(--mark)}
+section{min-height:0;scroll-margin-top:130px;padding-top:8px}
+h1,h2{font-family:Georgia,serif}
+.hero{background:linear-gradient(#0007,#000c),url(house.jpg) center/cover;color:#fff;min-height:440px;display:flex;align-items:flex-end;padding:24px 16px}
+.hero>div{width:100%;max-width:928px;margin:auto}.hero h1{margin-top:0}.hero p{color:#fff}
+.hero .btn{border-color:#fff;color:#fff}.hero .solid{background:#c8a24a;border-color:#c8a24a;color:#14261f}
+.badges{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0}.badges li{border:1px solid #fff8;border-radius:99px;padding:3px 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;list-style:none;padding:0}
+.tiles li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center;font-weight:600}.tiles span{display:block;font-size:1.8rem}
+footer{border-top:3px solid var(--mark);background:var(--card)}footer .wrap{padding-bottom:96px}
+@media(max-width:700px){header nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}}
+.card img[src="furniture.jpg"],.card img[src="flooring.jpg"],.card img[src="sanitary.jpg"],.card img[src="renovation.jpg"],.card img[src="electrical.jpg"],.card img[src="ceiling-full.jpg"]{aspect-ratio:auto}
+
+/* minimal store style */
+:root{--bg:#f5f5f7;--card:#fff;--fg:#1d1d1f;--muted:#6e6e73;--line:#e3e3e8;--accent:#0071e3;--on:#fff;--bar:rgba(255,255,255,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1d1d1f;--fg:#f5f5f7;--muted:#a1a1a6;--line:#333336;--accent:#2997ff;--on:#000;--bar:rgba(22,22,23,.8)}}
+:root[data-theme="dark"]{--bg:#000;--card:#1d1d1f;--fg:#f5f5f7;--muted:#a1a1a6;--line:#333336;--accent:#2997ff;--on:#000;--bar:rgba(22,22,23,.8)}
+body{font:17px/1.5 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;letter-spacing:-.01em}
+h1,h2,h3{font-family:inherit;letter-spacing:-.022em}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:700;line-height:1.07}
+h2{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:72px 0 12px}
+header{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);font-size:.85rem}
+nav a{font-weight:400;opacity:.85}nav a:hover{opacity:1;color:var(--accent)}
+button,.btn{border-radius:980px;border-width:1px;font-weight:400;padding:10px 20px}
+header .btn{padding:6px 14px}
+.hero{min-height:560px;align-items:center;text-align:center}.hero .row,.hero .badges{justify-content:center}
+.hero .solid{background:#0071e3;border-color:#0071e3;color:#fff}
+.card,form,.tiles li{border:0;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.card{padding:22px}.card:hover{transform:scale(1.02)}.card.on{box-shadow:0 0 0 3px var(--accent)}
+.card svg,.card img{border-radius:12px}
+.tiles li{font-weight:600;padding:22px 12px}
+input,textarea{border-radius:12px}.room,pre{border-radius:18px}
+footer,#bar{border-top:1px solid var(--line)}footer{font-size:.85rem;margin-top:64px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;align-items:start}
+.lock{display:inline-flex;flex-direction:column;line-height:1.2;text-align:left}.lock b{font-size:1.15em;letter-spacing:.3em}.lock small{font-size:.6em;letter-spacing:.24em}
+.hero .brand{display:flex;justify-content:center;align-items:center;gap:16px;font-size:1.6rem;margin-bottom:24px}.brand img{border:2px solid #fff8;border-radius:20px}
+.room{max-width:640px;max-height:none;margin:auto;aspect-ratio:1;border-radius:18px}#scene{transition:filter .3s}
+[data-k=wall] .sw{width:36px;height:36px;padding:0;font-size:0;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+[data-k=wall] .sw[aria-pressed=true]{background:var(--c);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--accent)}
+.own{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:400}.own input{width:48px;height:38px;padding:2px}
+#cv{display:block;max-width:100%;max-height:65vh;margin:8px auto;border-radius:18px;touch-action:none}
+.tools{align-items:center}.tools label{display:flex;flex-direction:row;align-items:center;gap:8px}.tools input{width:auto}.tools input[type=color]{width:48px;height:40px;padding:2px}
+#furn button{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:14px;width:104px;padding:10px 4px;font-size:.8rem}#furn img{width:70px;height:48px;object-fit:contain}
+.lock b{letter-spacing:.14em;white-space:nowrap}header .lock{font-size:.85rem}
+.hero .brand{flex-direction:column;gap:12px;font-size:clamp(1.1rem,5vw,1.6rem)}.hero .brand .lock{text-align:center;align-items:center}
+.hero .brand img{width:min(520px,100%);height:auto;border:0;border-radius:24px;box-shadow:0 12px 40px #0008}
+header img{width:30px;height:40px}.hero .brand img{width:min(300px,70%)}
+#cv{touch-action:pan-y pinch-zoom}
+button,.btn{min-height:44px;touch-action:manipulation}header .btn{min-height:36px}
+header nav a{padding:10px}
+input[type=range]{min-height:44px}
+@media (hover:none){.card:hover{transform:none}}
+img,svg{max-width:100%}
+.sizebox{background:#f3eee6;color:#161412;border-radius:18px;padding:22px 20px;margin:12px 0 18px}
+.sizehead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.sizehead label{display:block;font-weight:700;font-size:1.15rem}
+#sizeout{color:#6b655c;font-weight:700}#sizeout b{color:#161412;font-size:2.2rem;font-weight:800}
+#size{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;border:0;padding:0;margin:8px 0 0;cursor:pointer}
+#size::-webkit-slider-runnable-track{height:14px;border-radius:9px;border:1px solid #777;background:linear-gradient(to right,#ef742f var(--p,1%),#3d3d3d var(--p,1%))}
+#size::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#ef742f;border:0;margin-top:-9px}
+#size::-moz-range-track{height:14px;border-radius:9px;background:#3d3d3d}#size::-moz-range-progress{height:14px;border-radius:9px;background:#ef742f}
+#size::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#ef742f;border:0}
+.sizeends{display:flex;justify-content:space-between;color:#6b655c}
+</style>
+</head>
+<body>
+<header><a href="#overview" style="display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font-weight:700;font-size:1rem"><img src="logo.svg" alt="" width="36" height="36"><span id="biz" hidden></span><span class="lock"><b>MUKESH RAHI</b><small>CONSTRUCTIONS</small></span></a><nav><a href="#overview">Overview</a><a href="#services">Services</a><a href="#area-size">Area size</a><a href="#facilities">Facilities</a><a href="#design">Design a room</a><a href="#myroom">Your room</a><a href="#location">Location</a><a href="#enquire">Contact</a></nav><a class="btn solid" href="#enquire">Enquire now</a></header>
+<div class="hero"><div><p class="brand"><img src="logo-full.svg" alt="Mukesh Rahi Constructions" width="600" height="700"></p><h1>Your home or office, built and finished by one contractor</h1>
+<p>Construction, interiors, electrical work, renovation and sanitaryware.</p>
+<ul class="badges"><li>New construction</li><li>Interiors</li><li>Renovation</li></ul>
+<div class="row"><a class="btn solid" href="#enquire">Book engineer visit · ₹499</a><a class="btn" href="#services">View services</a></div><p style="font-size:.8rem;margin:12px 0 0">Background: sample design</p></div></div>
+<main class="wrap">
+<section id="overview"><h2>Mukesh Rahi Constructions</h2><p>From the first brick to the last light fitting, tell us your requirement once. We handle building houses and offices, false ceilings, furniture, electrical fitting, renovation, sanitaryware, moldings and flooring.</p>
+<h3>Highlights</h3><ul><li>One contact for civil, interior and fitting work</li><li>Choose a single service or the complete project</li><li>Work for homes, offices and shops</li><li>Quotation based on your requirement</li></ul></section>
+<section id="services"><h2>Services</h2><p>Prices are given on request, after we understand the work.</p>
+<div class="chips" data-k="filter"><button data-v="all" aria-pressed="true">All</button><button data-v="build">Construction</button><button data-v="in">Interiors</button><button data-v="fit">Fittings</button></div>
+<div class="grid" id="cards"></div>
+</section>
+<section id="area-size"><h2>Choose your area size</h2>
+<div class="sizebox">
+<div class="sizehead"><label for="size">📏 Size / Quantity</label><output id="sizeout" for="size"><b>1,500</b> sq ft</output></div>
+<input type="range" id="size" min="500" max="100000" step="50" value="1500" aria-valuetext="1,500 square feet">
+<div class="sizeends"><span>500</span><span>100,000</span></div>
+<label for="exact" style="display:block;margin-top:14px;font-weight:600">Or type the exact size in sq ft<input id="exact" type="number" inputmode="numeric" min="500" max="100000" value="1500"></label>
+</div>
+<a class="btn solid" id="addsize" href="#enquire">Add to my enquiry</a>
+</section>
+<section id="facilities"><h2>Facilities we provide</h2><ul class="tiles"><li><span aria-hidden="true">🏠</span>Houses</li><li><span aria-hidden="true">🏢</span>Offices</li><li><span aria-hidden="true">✨</span>False ceiling</li><li><span aria-hidden="true">💡</span>Ceiling lights</li><li><span aria-hidden="true">🌀</span>Fan fitting</li><li><span aria-hidden="true">🔌</span>Electric fitting</li><li><span aria-hidden="true">🪑</span>Furniture</li><li><span aria-hidden="true">🍳</span>Modular kitchen</li><li><span aria-hidden="true">🛠️</span>Renovation</li><li><span aria-hidden="true">🚿</span>Bathrooms</li><li><span aria-hidden="true">🚽</span>Sanitaryware</li><li><span aria-hidden="true">🧱</span>Ceramic tiles</li><li><span aria-hidden="true">📐</span>Molding and flooring</li></ul><a class="btn" href="#enquire">Enquire about facilities</a></section>
+<section id="design"><h2>Design your room</h2>
+<p>Tap the buttons to try a wall colour, ceiling, lights and fan.</p>
+<svg class="room" viewBox="0 0 736 736" role="img" aria-label="Bedroom preview">
+<defs><mask id="walls"><path d="M188 219H555V560H188ZM556 209L736 35V715L556 563Z" fill="#fff"/>
+<g fill="#000">
+<path d="M388 218H473V435H388Z"/>
+<path d="M268 506V443Q268 435 277 435H467Q476 435 476 443V506L484 512L505 530V562H248V530L262 512Z"/>
+<path d="M188 504H262V562H188ZM481 504H557V562H481Z"/>
+<path d="M228 434L231 468L241 462L238 488L232 502H237L236 520H222L221 502L216 466L225 484Z"/>
+<ellipse cx="524" cy="513" rx="15" ry="5"/>
+<path d="M579 196L641 140H676L677 186L600 239L579 238Z"/>
+<path d="M565 285L599 267L600 584L565 562Z"/>
+<path d="M686 249L736 227V533L686 508Z"/>
+<path d="M556 563L598 579L736 696V736H556Z"/></g>
+<g stroke="#000" fill="none"><path d="M230.5 209V462M514 209V500" stroke-width="5"/><path d="M522 510Q545 500 538 484Q532 470 516 474" stroke-width="4"/></g></mask></defs>
+<g id="scene"><image id="photo" href="room.jpg" width="736" height="736"/>
+<rect id="wall" width="736" height="736" fill="none" mask="url(#walls)" style="mix-blend-mode:multiply"/>
+<g transform="translate(355 203) matrix(89.5 11.5 -29 22 0 0)"><g id="blades"><g transform="matrix(.009549 -.004992 .012587 .038849 0 0) translate(-355 -203)"><image href="fan-blades.png" width="736" height="736"/></g></g></g>
+<image href="fan-rod.png" width="736" height="736"/></g>
+<g id="glow" style="mix-blend-mode:screen">
+<g id="cove" fill="none" stroke="#ffd98a" stroke-width="9" opacity=".55" style="filter:blur(6px)"><path d="M176 68H576M172 80L252 216M578 80L516 216"/></g>
+<g stroke="#fff6dc" stroke-width="5" style="filter:blur(3px)"><path d="M230 212V500M514 212V500"/></g>
+<g fill="#fff2cc" style="filter:blur(5px)"><circle cx="61" cy="46" r="13"/><circle cx="670" cy="45" r="13"/><circle cx="208" cy="198" r="7"/><circle cx="530" cy="198" r="7"/></g></g>
+</svg>
+<p style="font-size:.8rem">Sample design. Colours and effects are a preview only.</p>
+<div class="chips" data-k="wall"><b>Wall</b><button data-v="none" aria-pressed="true">Original</button><button class="sw" data-v="#f3ecd8" style="--c:#f3ecd8" title="Ivory">Ivory</button><button class="sw" data-v="#e9dcc3" style="--c:#e9dcc3" title="Cream">Cream</button><button class="sw" data-v="#d9c6a5" style="--c:#d9c6a5" title="Beige">Beige</button><button class="sw" data-v="#c9b08a" style="--c:#c9b08a" title="Sand">Sand</button><button class="sw" data-v="#f6df8e" style="--c:#f6df8e" title="Butter">Butter</button><button class="sw" data-v="#d8a62c" style="--c:#d8a62c" title="Mustard">Mustard</button><button class="sw" data-v="#f0bfa3" style="--c:#f0bfa3" title="Peach">Peach</button><button class="sw" data-v="#e98b76" style="--c:#e98b76" title="Coral">Coral</button><button class="sw" data-v="#c26a4a" style="--c:#c26a4a" title="Terracotta">Terracotta</button><button class="sw" data-v="#e3a3ac" style="--c:#e3a3ac" title="Rose">Rose</button><button class="sw" data-v="#b84a48" style="--c:#b84a48" title="Red">Red</button><button class="sw" data-v="#8a3a46" style="--c:#8a3a46" title="Maroon">Maroon</button><button class="sw" data-v="#c4b5dc" style="--c:#c4b5dc" title="Lavender">Lavender</button><button class="sw" data-v="#8d6ea8" style="--c:#8d6ea8" title="Purple">Purple</button><button class="sw" data-v="#bcd9ee" style="--c:#bcd9ee" title="Sky">Sky</button><button class="sw" data-v="#9fbfdc" style="--c:#9fbfdc" title="Blue">Blue</button><button class="sw" data-v="#46608c" style="--c:#46608c" title="Navy">Navy</button><button class="sw" data-v="#5f9ea0" style="--c:#5f9ea0" title="Teal">Teal</button><button class="sw" data-v="#a8dcd3" style="--c:#a8dcd3" title="Aqua">Aqua</button><button class="sw" data-v="#c3e3cb" style="--c:#c3e3cb" title="Mint">Mint</button><button class="sw" data-v="#a9bd9f" style="--c:#a9bd9f" title="Sage">Sage</button><button class="sw" data-v="#8fb89a" style="--c:#8fb89a" title="Green">Green</button><button class="sw" data-v="#98995f" style="--c:#98995f" title="Olive">Olive</button><button class="sw" data-v="#b9bcc0" style="--c:#b9bcc0" title="Grey">Grey</button><button class="sw" data-v="#73767c" style="--c:#73767c" title="Charcoal">Charcoal</button><button class="sw" data-v="#a98468" style="--c:#a98468" title="Brown">Brown</button><label class="own">Any colour <input type="color" id="own" value="#9fbfdc"></label></div>
+<p id="wname" aria-live="polite">Wall colour: Original</p>
+<div class="chips" data-k="ceil"><b>Ceiling</b><button data-v="1" aria-pressed="true">False ceiling</button><button data-v="0">Plain</button></div>
+<div class="chips" data-k="light"><b>Lights</b><button data-v="0">Off</button><button data-v="1" aria-pressed="true">On</button></div>
+<div class="chips" data-k="fan"><b>Fan</b><button data-v="0" aria-pressed="true">Off</button><button data-v="1.4">Slow</button><button data-v="0.5">Fast</button></div>
+<button type="button" class="solid" id="use">Add this design to my enquiry</button>
+</section>
+<section id="myroom"><h2>Try your own room</h2>
+<p>Upload a photo of your room, paint the walls and add furniture. Your photo stays on your device.</p>
+<label class="btn solid">Upload room photo<input type="file" id="up" accept="image/*" hidden></label>
+<p id="upmsg" aria-live="polite"></p>
+<div id="studio" hidden>
+<canvas id="cv" aria-label="Your room design"></canvas>
+<h3>1. Paint a wall</h3>
+<div class="row tools"><button type="button" id="paint" aria-pressed="false">Paint: tap a wall</button><input type="color" id="pc" value="#8fb89a" aria-label="Paint colour"><label>Spread <input type="range" id="tol" min="8" max="70" value="14"></label><button type="button" id="undo">Undo paint</button><button type="button" id="clr">Clear paint</button></div>
+<h3>2. Add furniture</h3>
+<div id="furn" class="row"></div>
+<h3>3. Adjust the selected item</h3>
+<div class="row tools"><button type="button" data-a="big">Bigger</button><button type="button" data-a="small">Smaller</button><button type="button" data-a="flip">Flip</button><button type="button" data-a="front">Bring to front</button><button type="button" data-a="del">Remove</button></div>
+<p>If paint spills past the wall, tap Undo paint, lower Spread and try again. Drag furniture to move it. Items are drawings to help you plan and are not to scale. To share your design, take a screenshot and attach it in WhatsApp.</p>
+<a class="btn solid" href="#enquire">Send enquiry</a>
+</div></section>
+<section id="location"><h2>Location</h2><p id="contact"></p></section>
+<section id="visit"><h2>Engineer visit</h2>
+<p>Our engineer visits your site to see the work and discuss your requirement. <b>Visit charge: ₹499.</b></p>
+<a class="btn solid" href="#enquire" id="bookvisit">Book a visit</a></section>
+<section id="enquire">
+
+<h2>Send an enquiry</h2>
+<p id="chosen">No services selected yet.</p>
+<form id="f">
+<label>Your name (required)<input id="name" required></label>
+<label>Contact number (required)<input id="phone" type="tel" required></label>
+<label>Email (optional)<input id="email" type="email"></label>
+<label>Area or address (optional)<input id="area"></label>
+<label>Details of the work (optional)<textarea id="details" rows="3"></textarea></label>
+<label style="display:flex;flex-direction:row;gap:10px;align-items:center"><input type="checkbox" id="wantvisit" style="width:22px;height:22px;flex:none">Book an engineer visit (₹499)</label>
+<button class="solid" type="submit" id="send">Submit enquiry</button>
+<p id="status" role="status" style="margin:0;font-weight:600"></p>
+<div id="out" hidden>
+<pre id="msg"></pre>
+<div class="row"><a class="btn solid" id="wa" target="_blank" rel="noopener">Open in WhatsApp</a><button type="button" id="copy">Copy message</button></div>
+<p id="note" style="margin-top:8px">To send it on WhatsApp as well, open WhatsApp and press send.</p>
+</div>
+</form>
+</section>
+</main>
+<footer><div class="wrap"><img src="logo-full.svg" alt="Mukesh Rahi Constructions" width="220" height="257" style="display:block;margin:0 auto 16px;border-radius:18px"><nav><a href="#overview">Overview</a><a href="#services">Services</a><a href="#facilities">Facilities</a><a href="#design">Design a room</a><a href="#myroom">Your room</a><a href="#location">Location</a><a href="#enquire">Contact</a></nav><p><button type="button" id="forget">Clear my saved choices</button></p><p>Your choices are saved on this device only.</p><p>Prices and timelines depend on the site and materials. Images marked as samples are for illustration and are not our completed projects.</p></div></footer>
+<div id="bar" hidden><span id="count"></span><a class="btn solid" href="#enquire">Send enquiry</a></div>
+<script>
+// EDIT THESE DETAILS
+const BUSINESS={name:"Mukesh Rahi Constructions",phone:"+91 74009 11429",whatsapp:"917400911429",address:"Add office address"};
+// whatsapp: country code + number, digits only, e.g. 91 followed by the 10-digit number
+const SERVICES=[
+["House construction","New independent houses and floors, from foundation to finishing.","house.jpg"],
+["Office and commercial building","Construction and fit-out of offices, shops and workspaces.","office.jpg"],
+["False ceiling","Gypsum, POP and panel ceilings with cove lighting.","ceiling-full.jpg"],
+["Furniture work","Modular kitchens, wardrobes, beds, office desks and custom woodwork.","furniture.jpg"],
+["Electrical and lighting","Wiring, switchboards, ceiling lights, light fittings and fans.","electrical.jpg"],
+["Renovation","Remodelling and repair of homes, bathrooms, kitchens and offices.","renovation.jpg"],
+["Sanitaryware and ceramics","Supply and fitting of washbasins, toilets, taps and tiles.","sanitary.jpg"],
+["Molding and flooring","Wall and ceiling moldings, with tile, marble, granite and wooden flooring.","flooring.jpg"]];
+// Illustrations, in the same order as SERVICES. To use a real photo, add its file name as a third item in a service.
+const ART=['<svg viewBox="0 0 160 90" role="img" aria-hidden="true"><rect x="0" y="0" width="160" height="90" rx="0" fill="#dcebf3"/><rect x="0" y="76" width="160" height="14" rx="0" fill="#9fb0bc"/><path d="M35 42L75 16L115 42Z" fill="#0f5f8c"/><rect x="43" y="42" width="64" height="34" rx="0" fill="#ffffff"/><rect x="68" y="52" width="15" height="24" rx="0" fill="#b9804f"/><rect x="50" y="50" width="12" height="11" rx="0" fill="#f2b705"/><rect x="89" y="50" width="12" height="11" rx="0" fill="#f2b705"/><circle cx="135" cy="20" r="9" fill="#f2b705"/></svg>',
+'<svg viewBox="0 0 160 90" role="img" aria-hidden="true"><rect x="0" y="0" width="160" height="90" rx="0" fill="#dcebf3"/><rect x="0" y="76" width="160" height="14" rx="0" fill="#9fb0bc"/><rect x="30" y="14" width="48" height="62" rx="0" fill="#0f5f8c"/><rect x="84" y="32" width="46" height="44" rx="0" fill="#17232d"/><rect x="37" y="21" width="9" height="8" rx="0" fill="#dcebf3"/><rect x="37" y="35" width="9" height="8" rx="0" fill="#dcebf3"/><rect x="37" y="49" width="9" height="8" rx="0" fill="#dcebf3"/><rect x="50" y="21" width="9" height="8" rx="0" fill="#dcebf3"/><rect x="50" y="35" width="9" height="8" rx="0" fill="#dcebf3"/><rect x="50" y="49" width="9" height="8" rx="0" fill="#dcebf3"/><rect x="63" y="21" width="9" height="8" rx="0" fill="#dcebf3"/><rect x="63" y="35" width="9" height="8" rx="0" fill="#dcebf3"/><rect x="63" y="49" width="9" height="8" rx="0" fill="#dcebf3"/><rect x="91" y="39" width="9" height="8" rx="0" fill="#f2b705"/><rect x="91" y="53" width="9" height="8" rx="0" fill="#f2b705"/><rect x="106" y="39" width="9" height="8" rx="0" fill="#f2b705"/><rect x="106" y="53" width="9" height="8" rx="0" fill="#f2b705"/><rect x="48" y="63" width="12" height="13" rx="0" fill="#ffffff"/></svg>',
+'<svg viewBox="0 0 160 90" role="img" aria-hidden="true"><rect x="0" y="0" width="160" height="90" rx="0" fill="#dcebf3"/><path d="M0 0H160L125 30H35Z" fill="#ffffff"/><path d="M28 8H132L116 22H44Z" fill="#f2b705"/><path d="M42 10H118L108 19H52Z" fill="#ffffff"/><circle cx="64" cy="15" r="2.5" fill="#0f5f8c"/><circle cx="80" cy="15" r="2.5" fill="#0f5f8c"/><circle cx="96" cy="15" r="2.5" fill="#0f5f8c"/><rect x="35" y="30" width="90" height="46" rx="0" fill="#c3dbe8"/><rect x="0" y="76" width="160" height="14" rx="0" fill="#9fb0bc"/><rect x="55" y="56" width="50" height="14" rx="4" fill="#0f5f8c"/><rect x="60" y="70" width="4" height="6" rx="0" fill="#17232d"/><rect x="96" y="70" width="4" height="6" rx="0" fill="#17232d"/></svg>',
+'<svg viewBox="0 0 160 90" role="img" aria-hidden="true"><rect x="0" y="0" width="160" height="90" rx="0" fill="#dcebf3"/><rect x="0" y="76" width="160" height="14" rx="0" fill="#9fb0bc"/><rect x="20" y="16" width="42" height="60" rx="2" fill="#b9804f"/><path d="M41 18V74" stroke="#17232d" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="36" cy="46" r="2" fill="#17232d"/><circle cx="46" cy="46" r="2" fill="#17232d"/><rect x="76" y="50" width="66" height="7" rx="0" fill="#b9804f"/><rect x="80" y="57" width="5" height="19" rx="0" fill="#17232d"/><rect x="133" y="57" width="5" height="19" rx="0" fill="#17232d"/><rect x="96" y="27" width="30" height="19" rx="2" fill="#17232d"/><path d="M111 46V50" stroke="#17232d" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="100" y="31" width="22" height="11" rx="0" fill="#dcebf3"/></svg>',
+'<svg viewBox="0 0 160 90" role="img" aria-hidden="true"><rect x="0" y="0" width="160" height="90" rx="0" fill="#dcebf3"/><path d="M48 0V14" stroke="#17232d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="48" cy="17" r="6" fill="#17232d"/><path d="M48 17H18M48 17L66 39M48 17L66 0" stroke="#b9804f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M116 0V30" stroke="#17232d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M100 46Q116 14 132 46Z" fill="#0f5f8c"/><circle cx="116" cy="49" r="7" fill="#f2b705"/><path d="M116 61V70M100 57L93 63M132 57L139 63" stroke="#f2b705" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="20" y="52" width="30" height="24" rx="3" fill="#ffffff"/><rect x="26" y="58" width="7" height="12" rx="0" fill="#9fb0bc"/><rect x="37" y="58" width="7" height="12" rx="0" fill="#0f5f8c"/></svg>',
+'<svg viewBox="0 0 160 90" role="img" aria-hidden="true"><rect x="0" y="0" width="160" height="90" rx="0" fill="#dcebf3"/><rect x="0" y="76" width="160" height="14" rx="0" fill="#9fb0bc"/><rect x="20" y="12" width="92" height="52" rx="0" fill="#ffffff"/><rect x="20" y="12" width="56" height="52" rx="0" fill="#f2b705"/><rect x="56" y="18" width="40" height="14" rx="4" fill="#0f5f8c"/><path d="M96 25H104V44H76V54" stroke="#17232d" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="72" y="52" width="8" height="22" rx="3" fill="#b9804f"/><path d="M124 76L138 20M142 76L138 20M128 62H141M132 46H140" stroke="#17232d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+'<svg viewBox="0 0 160 90" role="img" aria-hidden="true"><rect x="0" y="0" width="160" height="90" rx="0" fill="#dcebf3"/><path d="M20 0V76" stroke="#ffffff" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M40 0V76" stroke="#ffffff" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M60 0V76" stroke="#ffffff" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M80 0V76" stroke="#ffffff" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M100 0V76" stroke="#ffffff" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M120 0V76" stroke="#ffffff" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M140 0V76" stroke="#ffffff" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M0 25H160M0 50H160" stroke="#ffffff" stroke-width="1" fill="none" stroke-linecap="round"/><rect x="0" y="76" width="160" height="14" rx="0" fill="#9fb0bc"/><rect x="24" y="10" width="44" height="30" rx="3" fill="#9fb0bc"/><path d="M22 50H70Q68 64 46 64Q24 64 22 50Z" fill="#ffffff"/><rect x="42" y="64" width="8" height="12" rx="0" fill="#ffffff"/><path d="M46 50V43H53" stroke="#17232d" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="116" y="28" width="22" height="26" rx="3" fill="#ffffff"/><path d="M92 52H136Q132 68 114 68Q96 68 92 52Z" fill="#ffffff"/><rect x="105" y="68" width="18" height="8" rx="0" fill="#ffffff"/></svg>',
+'<svg viewBox="0 0 160 90" role="img" aria-hidden="true"><rect width="160" height="90" fill="#dcebf3"/><rect width="160" height="10" fill="#fff"/><path d="M0 14H160" stroke="#b9804f" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="3"><path d="M18 24H66V48H18ZM94 24H142V48H94Z"/></g><path d="M0 56H160V90H0Z" fill="#b9804f"/><path d="M0 56H160M0 67H160M0 78H160M40 56L30 90M80 56V90M120 56L130 90" stroke="#8a5a34" stroke-width="1.5"/></svg>'];
+const GROUP=["build","build","in","in","fit","build in","fit","build in"];
+const OPTIONS=[["New house","Extra floor","Boundary wall"],["Office","Shop","Showroom"],["Gypsum","POP","PVC panel","Cove lighting"],["Modular kitchen","Wardrobe","Bed","Office desks"],["Wiring","Ceiling lights","Fans","Switchboards"],["Kitchen","Bathroom","Painting","Full home"],["Washbasin","Toilet","Taps","Tiles"],["POP molding","Wooden molding","Tile flooring","Marble and granite","Wooden flooring"]];
+let design="";
+const $=id=>document.getElementById(id),picked=new Set();
+$("biz").textContent=BUSINESS.name;
+$("contact").textContent=`Phone: ${BUSINESS.phone} · Address: ${BUSINESS.address}`;
+for(const [i,[n,d,photo]] of SERVICES.entries()){
+const c=document.createElement("div");c.className="card";
+c.innerHTML="<h3></h3><p></p><details><summary>Choose work</summary></details><button type='button' aria-pressed='false'>Add to enquiry</button>";
+const pic=photo?Object.assign(new Image(),{src:photo,alt:n}):document.createRange().createContextualFragment(ART[i]);
+c.prepend(pic);
+if(photo)c.querySelector("h3").insertAdjacentHTML("beforebegin",`<small>${photo==="office.jpg"?"Sample photo, not our project":"Sample design"}</small>`);
+c.querySelector("h3").textContent=n;c.querySelector("p").textContent=d;
+const b=c.querySelector("button");
+c.dataset.g=GROUP[i];
+for(const o of OPTIONS[i]){const l=document.createElement("label");l.innerHTML="<input type='checkbox'>";l.append(o);
+l.firstChild.value=o;l.firstChild.onchange=e=>{if(e.target.checked&&!picked.has(n))b.click();$("out").hidden=true};c.querySelector("details").append(l)}
+c.dataset.n=n;
+b.onclick=()=>{picked.has(n)?picked.delete(n):picked.add(n);const on=picked.has(n);b.setAttribute("aria-pressed",on);b.textContent=on?"Added ✓":"Add to enquiry";$("chosen").textContent=picked.size?"Selected: "+[...picked].join(", "):"No services selected yet.";$("out").hidden=true;c.classList.toggle("on",on);if(!on)c.querySelectorAll("input").forEach(x=>x.checked=false);$("bar").hidden=!picked.size;$("count").textContent=picked.size+(picked.size>1?" services":" service")+" selected"};
+$("cards").append(c)}
+const room={wall:"none",ceil:"1",light:"1",fan:"0"};
+document.querySelectorAll(".chips").forEach(g=>g.onclick=e=>{const t=e.target.closest("button");if(!t)return;
+g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===t));const k=g.dataset.k,v=t.dataset.v;
+if(k==="filter"){document.querySelectorAll(".card").forEach(c=>c.hidden=v!=="all"&&!c.dataset.g.split(" ").includes(v));return}
+room[k]=v;
+if(k==="wall")$("wname").textContent="Wall colour: "+t.textContent;
+$("wall").setAttribute("fill",room.wall);
+$("photo").setAttribute("href",room.ceil==="1"?"room.jpg":"room-plain.jpg");
+$("cove").style.display=room.ceil==="1"?"":"none";
+$("glow").style.display=room.light==="1"?"":"none";
+$("scene").style.filter=room.light==="1"?"":"brightness(.48) saturate(.85)";
+if(k==="fan"){$("blades").style.animationPlayState=v==="0"?"paused":"running";if(v!=="0")$("blades").style.animationDuration=v+"s"}});
+$("own").oninput=e=>{room.wall=e.target.value;$("wall").setAttribute("fill",room.wall);
+document.querySelectorAll("[data-k=wall] button").forEach(x=>x.setAttribute("aria-pressed","false"));
+$("wname").textContent="Wall colour: custom "+room.wall;design="";$("use").textContent="Add this design to my enquiry"};
+$("use").onclick=()=>{const t=k=>document.querySelector(`[data-k=${k}] [aria-pressed=true]`).textContent;
+design=`${$("wname").textContent.slice(13)} walls, ${room.ceil==="1"?"false ceiling":"plain ceiling"}`;
+$("use").textContent="Design added ✓";$("out").hidden=true;$("enquire").scrollIntoView()};
+document.querySelectorAll("[data-k=wall],[data-k=ceil]").forEach(g=>g.addEventListener("click",()=>{design="";$("use").textContent="Add this design to my enquiry"}));
+$("f").addEventListener("submit",e=>{e.preventDefault();
+const m=`Hello Mukesh Rahi Constructions, I need a quote.\nName: ${$("name").value}\nPhone: ${$("phone").value}\nEmail: ${$("email").value||"-"}\nArea: ${$("area").value||"-"}\nServices: ${[...picked].map(n=>{const w=[...document.querySelector(`[data-n="${n}"]`).querySelectorAll("input:checked")].map(x=>x.value);return w.length?`${n} (${w.join(", ")})`:n}).join("; ")||"-"}\nRoom design: ${design||"-"}\nMy own room: ${window.myRoom?window.myRoom():"-"}\nArea size: ${window.areaText||"-"}\nEngineer visit: ${$("wantvisit").checked?"Yes, ₹499":"No"}\nDetails: ${$("details").value||"-"}`;
+$("msg").textContent=m;$("wa").href=`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(m)}`;$("out").hidden=false});
+$("copy").onclick=()=>navigator.clipboard.writeText($("msg").textContent).then(()=>$("copy").textContent="Copied",()=>{getSelection().selectAllChildren($("msg"))});
+</script>
+<script>
+(()=>{const g=id=>document.getElementById(id),cv=g("cv"),x=cv.getContext("2d");
+const R=(a,b,w,h,f,r=6)=>`<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,P=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const W="#a9744a",D="#5b3b25",B="#3f6485",L="#54809f",C="#eee8dc",K="#222";
+const F=[["Sofa",220,110,R(10,20,200,55,B,14)+R(0,45,30,50,B,10)+R(190,45,30,50,B,10)+R(28,55,82,35,L)+R(112,55,80,35,L)+R(20,92,8,18,D)+R(192,92,8,18,D)],
+["Bed",220,120,R(10,0,200,70,"#8b8f96",12)+R(30,45,70,28,"#fff",10)+R(120,45,70,28,"#fff",10)+R(0,65,220,38,C)+R(0,82,220,22,"#7d8894")+R(8,102,10,18,D)+R(202,102,10,18,D)],
+["Wardrobe",130,210,R(0,0,130,200,W)+R(63,6,4,188,D,0)+R(52,90,6,30,D)+R(72,90,6,30,D)+R(8,200,10,10,D)+R(112,200,10,10,D)],
+["TV unit",220,140,R(45,0,130,78,K)+R(105,78,10,18,K,0)+R(0,96,220,34,W)+R(8,102,66,22,C)+R(77,102,66,22,C)+R(146,102,66,22,C)+R(12,130,8,10,D)+R(200,130,8,10,D)],
+["Dining table",200,110,R(0,30,200,14,W)+R(20,44,10,66,D)+R(170,44,10,66,D)+R(45,0,30,30,D)+R(125,0,30,30,D)],
+["Chair",90,140,R(12,0,66,72,L,12)+R(5,70,80,18,B)+R(10,88,8,52,D)+R(72,88,8,52,D)],
+["Study desk",180,120,R(55,0,70,45,K)+R(86,45,8,15,K,0)+R(0,60,180,12,W)+R(10,72,8,48,D)+R(125,72,50,45,C)],
+["Plant",90,150,P("M45 100Q0 80 10 30Q45 45 45 100Q45 20 70 0Q90 50 45 100Q60 55 90 60Q85 95 45 100Z","#4f8a58")+P("M25 100H65L58 150H32Z","#b5673f")],
+["Floor lamp",80,190,P("M18 0H62L80 55H0Z","#f6dc93")+R(37,55,6,125,K,0)+R(15,178,50,12,K)],
+["Ceiling light",160,60,R(10,0,140,18,"#ddd")+`<ellipse cx="80" cy="30" rx="70" ry="22" fill="#fff3bd" opacity=".9"/>`],
+["Ceiling fan",240,80,R(116,0,8,38,"#777",0)+P("M120 42C70 20 10 30 0 46C30 60 90 56 120 48ZM120 42C170 20 230 30 240 46C210 60 150 56 120 48ZM110 46C90 66 100 80 122 80C138 76 134 58 130 46Z","#8a6a50")+`<circle cx="120" cy="44" r="14" fill="#555"/>`],
+["Rug",240,70,P("M40 0H200L240 70H0Z","#b4574a")+P("M60 12H180L204 56H36Z","#e8cfa8")]];
+const url=([n,w,h,b])=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${b}</svg>`);
+let photo=null,px=null,paint=document.createElement("canvas"),items=[],sel=null,painting=false,drag=null;
+const draw=()=>{if(!photo)return;document.dispatchEvent(new Event("studiochange"));x.drawImage(photo,0,0);x.globalCompositeOperation="multiply";x.drawImage(paint,0,0);x.globalCompositeOperation="source-over";
+for(const o of items){x.save();x.translate(o.x,o.y);x.scale(o.flip,1);x.drawImage(o.img,-o.w/2,-o.h/2,o.w,o.h);x.restore();if(o===sel){x.strokeStyle="#0071e3";x.lineWidth=cv.width/250;x.setLineDash([10,7]);x.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);x.setLineDash([])}}};
+g("up").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
+im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height));cv.width=paint.width=Math.round(im.width*k);cv.height=paint.height=Math.round(im.height*k);
+x.drawImage(im,0,0,cv.width,cv.height);px=x.getImageData(0,0,cv.width,cv.height);photo=document.createElement("canvas");photo.width=cv.width;photo.height=cv.height;photo.getContext("2d").putImageData(px,0,0);
+items=[];sel=null;hist.length=0;g("studio").hidden=false;g("upmsg").textContent="";draw();URL.revokeObjectURL(u)};
+im.onerror=()=>g("upmsg").textContent="This file could not be opened. Please choose a JPG or PNG photo.";im.src=u;e.target.value=""};
+for(const f of F){const b=document.createElement("button");b.type="button";b.title=f[0];b.innerHTML=`<img src="${url(f)}" alt=""><span>${f[0]}</span>`;
+b.onclick=()=>{const img=new Image();img.onload=()=>{const w=cv.width*.3*(f[0]==="Plant"||f[0]==="Floor lamp"||f[0]==="Chair"?.45:f[0]==="Wardrobe"?.7:1),h=w*f[2]/f[1];
+sel={n:f[0],img,w,h,flip:1,x:cv.width/2,y:f[0].startsWith("Ceiling")?h:cv.height*.68};items.push(sel);setPaint(false);draw()};img.src=url(f)};g("furn").append(b)}
+const setPaint=v=>{painting=v;g("paint").setAttribute("aria-pressed",v)};
+g("paint").onclick=()=>{setPaint(!painting);sel=null;draw()};
+g("undo").onclick=()=>{const h=hist.pop();if(h){paint.getContext("2d").putImageData(h,0,0);draw()}};
+g("clr").onclick=()=>{paint.getContext("2d").clearRect(0,0,paint.width,paint.height);draw()};
+const hist=[];
+function fill(sx,sy){hist.push(paint.getContext("2d").getImageData(0,0,paint.width,paint.height));if(hist.length>8)hist.shift();const {width:w,height:h,data:d}=px,t=+g("tol").value,seen=new Uint8Array(w*h),st=[sy*w+sx],s0=(sy*w+sx)*4,pc=paint.getContext("2d"),out=pc.getImageData(0,0,w,h),c=parseInt(g("pc").value.slice(1),16);
+const diff=(a,b)=>Math.max(Math.abs(d[a]-d[b]),Math.abs(d[a+1]-d[b+1]),Math.abs(d[a+2]-d[b+2]));seen[st[0]]=1;
+while(st.length){const p=st.pop(),i=p*4;out.data.set([c>>16,c>>8&255,c&255,235],i);const X=p%w;
+for(const q of [X>0?p-1:-1,X<w-1?p+1:-1,p-w,p+w]){if(q<0||q>=w*h||seen[q])continue;const j=q*4;if(diff(i,j)<Math.max(3,t/4)&&diff(j,s0)<t*1.6){seen[q]=1;st.push(q)}}}
+pc.putImageData(out,0,0)}
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.onpointerdown=e=>{const [a,b]=pos(e);if(painting){fill(Math.max(0,Math.min(cv.width-1,a|0)),Math.max(0,Math.min(cv.height-1,b|0)));draw();return}
+sel=[...items].reverse().find(o=>Math.abs(a-o.x)<o.w/2&&Math.abs(b-o.y)<o.h/2)||null;if(sel){drag=[a-sel.x,b-sel.y];cv.setPointerCapture(e.pointerId)}draw()};
+cv.addEventListener("touchstart",e=>{const t=e.touches[0],[a,b]=pos(t);if(painting||items.some(o=>Math.abs(a-o.x)<o.w/2&&Math.abs(b-o.y)<o.h/2))e.preventDefault()},{passive:false});
+cv.onpointermove=e=>{if(!drag||!sel)return;const [a,b]=pos(e);sel.x=Math.max(0,Math.min(cv.width,a-drag[0]));sel.y=Math.max(0,Math.min(cv.height,b-drag[1]));draw()};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(!sel)return;const a=b.dataset.a;
+if(a==="big"){sel.w*=1.15;sel.h*=1.15}if(a==="small"){sel.w/=1.15;sel.h/=1.15}if(a==="flip")sel.flip*=-1;
+if(a==="front"){items.splice(items.indexOf(sel),1);items.push(sel)}if(a==="del"){items.splice(items.indexOf(sel),1);sel=null}draw()});
+window.studio={
+get:()=>photo?{photo:photo.toDataURL("image/jpeg",.85),paint:paint.toDataURL(),items:items.map(o=>({n:o.n,w:o.w,h:o.h,flip:o.flip,x:o.x,y:o.y}))}:null,
+set:async d=>{const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const im=await load(d.photo),pt=await load(d.paint),list=await Promise.all(d.items.map(async o=>({...o,img:await load(url(F.find(f=>f[0]===o.n)))})));
+cv.width=paint.width=im.width;cv.height=paint.height=im.height;x.drawImage(im,0,0);px=x.getImageData(0,0,cv.width,cv.height);
+photo=document.createElement("canvas");photo.width=im.width;photo.height=im.height;photo.getContext("2d").drawImage(im,0,0);
+paint.getContext("2d").drawImage(pt,0,0);items=list;g("studio").hidden=false;draw()}};
+window.myRoom=()=>items.length?"Furniture: "+items.map(o=>o.n).join(", "):photo?"Photo tried (I will attach a screenshot)":"-"})();
+</script>
+<script>
+(()=>{const g=i=>document.getElementById(i),r=g("size");
+const paint=()=>{const n=(+r.value).toLocaleString("en-US");g("sizeout").innerHTML=`<b>${n}</b> sq ft`;r.setAttribute("aria-valuetext",n+" square feet");r.style.setProperty("--p",(r.value-500)/995+"%")};
+const use=()=>{window.areaText=(+r.value).toLocaleString("en-US")+" sq ft";g("out").hidden=true};
+r.oninput=()=>{g("exact").value=r.value;paint();use()};
+g("exact").oninput=()=>{const v=+g("exact").value;if(v>=500&&v<=100000){r.step=1;r.value=v;paint();use()}};
+g("exact").onchange=()=>{const v=Math.min(100000,Math.max(500,Math.round(+g("exact").value)||500));r.step=1;r.value=g("exact").value=v;paint();use()};
+r.onpointerdown=()=>r.step=50;g("addsize").onclick=use;paint()})();
+</script>
+<script>
+(async()=>{const KEY="mrc-saved-v1",$$=q=>[...document.querySelectorAll(q)],g=i=>document.getElementById(i),F=["name","phone","email","area","details"];
+let busy=true,timer,roomCache=null,roomDirty=false;
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+function save(){if(busy)return;clearTimeout(timer);
+write(KEY,{chips:Object.fromEntries($$(".chips[data-k]").map(c=>[c.dataset.k,c.querySelector("[aria-pressed=true]")?.dataset.v??null])),
+own:g("own").value,visit:g("wantvisit").checked,design,size:g("size").value,areaText:window.areaText||"",
+form:Object.fromEntries(F.map(i=>[i,g(i).value])),
+cards:$$("#cards .card.on").map(c=>({n:c.dataset.n,w:[...c.querySelectorAll("input:checked")].map(i=>i.value)}))});
+if(roomDirty){const r=window.studio.get();if(r)write(KEY+"-room",r);roomDirty=false}}
+const later=()=>{clearTimeout(timer);timer=setTimeout(save,500)};
+["click","input","change","pointerup"].forEach(t=>document.addEventListener(t,later));
+document.addEventListener("studiochange",()=>{if(!busy){roomDirty=true;later()}});
+addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>document.hidden&&save());
+g("forget").onclick=()=>{busy=true;clearTimeout(timer);try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+"-room")}catch{}location.reload()};
+const d=read(KEY),room=read(KEY+"-room");
+try{if(d){
+for(const c of d.cards){const el=$$("#cards .card").find(x=>x.dataset.n===c.n);if(!el)continue;el.querySelector(":scope > button").click();el.querySelectorAll("input").forEach(i=>i.checked=c.w.includes(i.value))}
+for(const [k,v] of Object.entries(d.chips)){if(k==="wall"&&v===null){g("own").value=d.own;g("own").dispatchEvent(new Event("input"))}else $$(`.chips[data-k=${k}] button`).find(b=>b.dataset.v===v)?.click()}
+design=d.design||"";if(design)g("use").textContent="Design added ✓";
+g("size").step=1;g("size").value=d.size;g("size").dispatchEvent(new Event("input"));window.areaText=d.areaText;
+F.forEach(i=>g(i).value=d.form[i]||"");g("wantvisit").checked=!!d.visit}
+if(room)await window.studio.set(room)}catch(e){console.warn("Saved choices could not be restored",e)}
+busy=false})();
+</script>
+<script>
+(()=>{const g=i=>document.getElementById(i),TO="mukeshrahi88170@gmail.com";
+g("f").addEventListener("submit",async()=>{
+const data={m:g("msg").textContent,p:g("phone").value,t:Date.now()};
+const enc=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(data)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const link=new URL("request.html",location.href.split("#")[0]).href+"#"+enc;
+const st=g("status"),b=g("send");b.disabled=true;st.textContent="Sending your enquiry…";
+try{if(!/^https?:$/.test(location.protocol))throw 0;
+const r=await fetch("https://formsubmit.co/ajax/"+TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},signal:AbortSignal.timeout?.(20000),
+body:JSON.stringify({_subject:"New enquiry from "+g("name").value,_template:"table",name:g("name").value,phone:data.p,"enquiry page":link,message:data.m})});
+const j=await r.json();if(!r.ok||String(j.success)!=="true")throw 0;
+st.textContent="Thank you. Your enquiry has been submitted."}
+catch{st.textContent="Your enquiry could not be emailed. Please send it using the WhatsApp button below."}
+b.disabled=false})})();
+</script>
+<script>
+document.querySelectorAll('#bookvisit,.hero a[href="#enquire"]').forEach(a=>a.addEventListener("click",()=>{const c=document.getElementById("wantvisit");c.checked=true;c.dispatchEvent(new Event("change",{bubbles:true}));document.getElementById("out").hidden=true}));
+</script>
+</body>
+</html>

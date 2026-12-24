@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Customer enquiry</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;background:#f5f5f7;color:#1d1d1f;margin:0;padding:24px 16px}main{max-width:620px;margin:auto;background:#fff;border-radius:18px;padding:22px}dt{font-weight:700;margin-top:12px}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}a{display:inline-block;margin:18px 10px 0 0;padding:10px 20px;border-radius:99px;background:#0071e3;color:#fff;text-decoration:none}</style></head>
+<body><main><h1>Customer enquiry</h1><p id="when"></p><dl id="list"></dl><div id="act"></div></main>
+<script>
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e},$=i=>document.getElementById(i);
+function show(){$("list").textContent=$("act").textContent="";
+try{const raw=atob(location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/"));const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0))));
+$("when").textContent="Sent on "+new Date(d.t).toLocaleString("en-IN");
+for(const line of d.m.split("\n").slice(1)){const i=line.indexOf(": ");if(i<0){if($("list").lastChild)$("list").lastChild.textContent+="\n"+line;continue}$("list").append(el("dt",line.slice(0,i)),el("dd",line.slice(i+2)))}
+const p=(d.p||"").replace(/\D/g,"");if(p){const c=el("a","Call customer");c.href="tel:"+p;const w=el("a","WhatsApp customer");w.href="https://wa.me/"+(p.length===10?"91":"")+p;$("act").append(c,w)}
+}catch{$("when").textContent="This enquiry link is incomplete or damaged."}}
+addEventListener("hashchange",show);show();
+</script></body></html>
