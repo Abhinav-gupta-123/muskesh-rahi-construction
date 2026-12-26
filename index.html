@@ -384,5 +384,46 @@ b.disabled=false})})();
 <script>
 document.querySelectorAll('#bookvisit,.hero a[href="#enquire"]').forEach(a=>a.addEventListener("click",()=>{const c=document.getElementById("wantvisit");c.checked=true;c.dispatchEvent(new Event("change",{bubbles:true}));document.getElementById("out").hidden=true}));
 </script>
+<style>
+header{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--accent);transform-origin:0 0;transform:scaleX(0);z-index:9}
+.shelf{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:12px 4px 28px;scroll-padding-inline:4px;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.shelf>*{flex:0 0 min(360px,84%);min-width:0;scroll-snap-align:start}
+#cards .card img,#cards .card svg{aspect-ratio:4/3!important;object-fit:contain;background:#f5f5f7}
+ul.shelf>li{flex-basis:min(210px,62%);min-height:150px}
+.paddles{display:flex;justify-content:flex-end;gap:12px;margin-top:-12px}
+.paddles button{width:44px;height:44px;border-radius:50%;padding:0;font-size:24px;line-height:1;background:#e8e8ed;color:#1d1d1f;border:0}
+.paddles button:disabled{opacity:.35;cursor:default}
+.rise{opacity:0;transform:translateY(40px)}
+.rise,.rise.in{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{opacity:1;transform:none}}
+</style>
+<div id="bar" aria-hidden="true"></div>
+<script>
+(()=>{
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// side-scrolling rows with arrow buttons
+document.querySelectorAll("#cards,#facilities .tiles").forEach(row=>{
+  row.classList.add("shelf");row.tabIndex=0;
+  const nav=document.createElement("div");nav.className="paddles";
+  const [prev,next]=[-1,1].map(d=>{const b=document.createElement("button");b.type="button";b.textContent=d<0?"‹":"›";b.setAttribute("aria-label",d<0?"Previous":"Next");
+    b.onclick=()=>row.scrollBy({left:d*row.clientWidth*.85,behavior:calm?"auto":"smooth"});nav.append(b);return b});
+  row.after(nav);
+  const state=()=>{prev.disabled=row.scrollLeft<8;next.disabled=row.scrollLeft+row.clientWidth>row.scrollWidth-8;nav.hidden=row.scrollWidth<=row.clientWidth+8};
+  row.addEventListener("scroll",state,{passive:true});new ResizeObserver(state).observe(row);
+  new MutationObserver(()=>{row.scrollLeft=0;state()}).observe(row,{subtree:true,attributeFilter:["hidden"]});
+});
+// progress line
+const bar=document.getElementById("bar"),line=()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`};
+addEventListener("scroll",line,{passive:true});line();
+// blocks glide in as they are reached
+if(!calm&&"IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add("in");setTimeout(()=>t.classList.remove("rise","in"),900)}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll("section>*").forEach(el=>{if(!el.hidden&&el.getBoundingClientRect().top>innerHeight){el.classList.add("rise");io.observe(el)}});
+}
+})();
+</script>
 </body>
 </html>
